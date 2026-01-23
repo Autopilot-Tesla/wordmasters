@@ -1,8 +1,8 @@
 // Data structure containing multiple sets
 export const wordSets = {
   set1: {
-    title: "Set 1 (First Challenge)",
-    description: "Fall 2025 - WordMasters Challenge",
+    title: "Set 1: First Challenge",
+    description: "Fall 2025 - Gold Division",
     words: [
       {
         id: 101,
@@ -232,8 +232,8 @@ export const wordSets = {
     ]
   },
   set2: {
-    title: "Set 2",
-    description: "Previous List",
+    title: "Set 2: Previous List",
+    description: "Previous Challenge",
     words: [
       {
         id: 1,
