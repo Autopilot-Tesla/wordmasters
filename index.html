@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WordMasters Flashcards - Glass Edition</title>
+    <title>WordMasters - Glass Tahoe</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=New+York:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     
     <!-- Babel for compiling JSX in the browser -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -19,23 +19,29 @@
       }
     </script>
 
+    <!-- Process Shim for Browser Compatibility -->
+    <script>
+      window.process = { env: { API_KEY: '' } };
+    </script>
+
     <style>
       :root {
-        --glass-border: rgba(255, 255, 255, 0.2);
         --glass-bg: rgba(255, 255, 255, 0.65);
-        --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        --glass-border: rgba(255, 255, 255, 0.4);
+        --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+        --active-gradient: linear-gradient(135deg, #007AFF 0%, #00C6FF 100%);
       }
 
       body {
-        font-family: 'Inter', sans-serif;
-        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-        background-attachment: fixed;
+        font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #f0f2f5;
         min-height: 100vh;
         overflow-x: hidden;
+        color: #1d1d1f;
       }
 
-      /* Animated Background Mesh */
-      .bg-mesh {
+      /* Tahoe Animated Background */
+      .tahoe-bg {
         position: fixed;
         top: 0;
         left: 0;
@@ -43,36 +49,39 @@
         height: 100vh;
         z-index: -1;
         background: 
-          radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
-          radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
-          radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
-        background-size: 200% 200%;
-        animation: gradient-animation 15s ease infinite;
+          radial-gradient(circle at 0% 0%, #FFDEE9 0%, transparent 50%),
+          radial-gradient(circle at 100% 0%, #B5FFFC 0%, transparent 50%),
+          radial-gradient(circle at 100% 100%, #FFFFFF 0%, transparent 50%),
+          radial-gradient(circle at 0% 100%, #D4FC79 0%, transparent 50%);
+        background-size: 150% 150%;
+        filter: blur(80px);
+        opacity: 0.8;
+        animation: drift 20s ease-in-out infinite alternate;
       }
-      
-      @keyframes gradient-animation {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
+
+      @keyframes drift {
+        0% { background-position: 0% 0%; }
+        100% { background-position: 100% 100%; }
       }
 
       .font-serif {
-        font-family: 'Merriweather', serif;
+        font-family: 'New York', serif;
       }
 
-      /* Glassmorphism Utility Class */
+      /* Premium Glassmorphism */
       .glass-panel {
-        background: var(--glass-bg);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid var(--glass-border);
-        box-shadow: var(--glass-shadow);
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
       }
 
       .glass-card {
-        background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
       }
 
       .perspective-1000 {
@@ -89,43 +98,44 @@
       }
       
       .flip-card-inner {
-        transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+        transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
-      /* Lined card effect */
+      /* Lined Paper Effect */
       .lined-paper {
-        background-color: #fff;
-        background-image: repeating-linear-gradient(transparent, transparent 31px, #e5e7eb 32px);
+        background-color: #fdfdfd;
+        background-image: linear-gradient(#e5e7eb 1px, transparent 1px);
+        background-size: 100% 32px;
         background-attachment: local;
         line-height: 32px;
-      }
-      .lined-paper-red-line {
-        border-left: 2px solid #fca5a5;
-        height: 100%;
-        position: absolute;
-        left: 2rem;
-        top: 0;
       }
       
       .custom-scrollbar::-webkit-scrollbar {
         width: 6px;
       }
-      .custom-scrollbar::-webkit-scrollbar-track {
-        background: transparent;
-      }
       .custom-scrollbar::-webkit-scrollbar-thumb {
-        background-color: rgba(0,0,0,0.2);
+        background-color: rgba(0,0,0,0.1);
         border-radius: 20px;
       }
 
-      /* Markdown Content Styling for AI */
-      .ai-content p { margin-bottom: 0.75rem; }
-      .ai-content ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 0.75rem; }
-      .ai-content strong { color: #1e3a8a; }
+      /* AI Chat Styling */
+      .ai-bubble-user {
+        background: var(--active-gradient);
+        color: white;
+        border-radius: 18px;
+        border-bottom-right-radius: 4px;
+      }
+      .ai-bubble-model {
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        color: #333;
+        border-radius: 18px;
+        border-bottom-left-radius: 4px;
+      }
     </style>
   </head>
   <body>
-    <div class="bg-mesh"></div>
+    <div class="tahoe-bg"></div>
     <div id="root"></div>
     
     <!-- Main App Script -->
